@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Master Senxit</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--card:#141414;--line:#232323;--tx:#e9e9e9;--mut:#7d7d7d;--lime:#c6ff00;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--tx);font-family:Manrope,system-ui,sans-serif;font-weight:400}
+body{max-width:520px;margin:auto;padding:16px 16px 96px}
+h1,h2,h3,.t{font-family:Unbounded,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em}
+h2{font-size:15px;margin:22px 0 10px}
+.logo{font-size:26px;line-height:1.1}.logo b{color:var(--lime)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.mut{color:var(--mut);font-size:13px}
+input,select,textarea{width:100%;background:#0f0f0f;color:var(--tx);border:1px solid var(--line);border-radius:14px;padding:14px;font:inherit;font-size:16px;margin-top:8px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--lime)}
+label{display:block;margin-top:14px;font-size:13px;color:var(--mut)}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:14px;font-size:15px}
+.btn{width:100%;background:var(--lime);color:#000;font-family:Unbounded;font-weight:800;font-size:13px;margin-top:18px}
+.ghost{width:100%;background:transparent;color:var(--tx);border:1px solid var(--line);margin-top:10px}
+.err{color:#ff6b6b;font-size:13px;margin-top:8px;min-height:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.stat .v{font-family:Unbounded;font-weight:800;font-size:18px;margin-top:6px}
+.bar{height:6px;background:#222;border-radius:9px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--lime);border-radius:9px;transition:width .8s}
+.rings{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
+.ring{position:relative;width:76px;height:76px;margin:auto}
+.ring svg{transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:6;stroke-linecap:round}
+.ring .bg{stroke:#222}.ring .fg{stroke:var(--lime);stroke-dasharray:188.5;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-family:Unbounded;font-weight:800;font-size:17px}
+.rings p{font-size:12px;color:var(--mut);margin-top:6px}
+.hero{display:flex;gap:14px;align-items:center}
+.av{width:54px;height:54px;border-radius:50%;background:#1d1d1d center/cover;border:2px solid var(--lime);display:grid;place-items:center;font-family:Unbounded;font-weight:800;flex:none}
+.dpi{font-size:38px;color:var(--lime)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-right:6px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:rgba(10,10,10,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px))}
+nav div{display:flex;width:100%;max-width:520px;gap:6px}
+nav button{flex:1;background:transparent;color:var(--mut);font-family:Unbounded;font-weight:800;font-size:11px;padding:12px 4px}
+nav button.on{color:#000;background:var(--lime)}
+.vid{aspect-ratio:9/14;background:#0f0f0f;border-radius:16px;position:relative;overflow:hidden;border:1px solid var(--line)}
+.vid video{width:100%;height:100%;object-fit:cover}
+.vid .cap{position:absolute;left:0;right:0;bottom:0;padding:24px 10px 10px;background:linear-gradient(transparent,#000);font-size:12px}
+.vid .ph{height:100%;display:grid;place-items:center;color:#333;font-size:34px}
+.chip{display:inline-block;border:1px solid var(--lime);color:var(--lime);border-radius:99px;padding:2px 9px;font-size:11px}
+.hid{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chip{cursor:pointer;padding:7px 13px;font-size:12px}.chip.on{background:var(--lime);color:#000}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}.grid3 b{display:block;font-family:Unbounded;font-weight:800;font-size:16px}.grid3 span{font-size:11px;color:var(--mut)}.mini b{color:var(--lime);font-size:15px}
+.fb{background:transparent;border:1px solid var(--lime);color:var(--lime);padding:6px 12px;font-size:12px;border-radius:99px}.fb.on{border-color:var(--line);color:var(--mut)}
+.act.on{color:var(--lime);border-color:var(--lime)}.seg.on{background:var(--lime);color:#000;border-color:var(--lime)}.av.sm{width:38px;height:38px;font-size:13px;border-width:1px}
+.vid{aspect-ratio:16/10}
+nav button{font-size:9px;padding:12px 2px}.b{padding:8px 12px;border-radius:14px;background:#1d1d1d;max-width:80%;margin:6px 0;font-size:14px;width:fit-content}.b.me{background:var(--lime);color:#000;margin-left:auto}#cv{width:100%;background:#0f0f0f;border-radius:16px;touch-action:none;border:1px solid var(--line)}.ov{position:fixed;inset:0;background:rgba(0,0,0,.75);display:grid;place-items:center;z-index:50;padding:16px}.ov .card{width:min(100%,380px)}
+.bell{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:14px;width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--line);z-index:20;display:grid;place-items:center;padding:0}
+#nav.hid~.bell{display:none}.bd{position:absolute;top:-4px;right:-4px;background:var(--lime);color:#000;border-radius:99px;font-size:10px;font-weight:700;min-width:18px;padding:1px 5px;display:none}
+body.in{padding-top:58px}.nt{background:#0f0f0f;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;touch-action:pan-y}
+</style></head><body>
+<div id="app"></div>
+<nav id="nav" class="hid"><div>
+<button data-t="home" class="on">Accueil</button><button data-t="sens">Sensi</button><button data-t="lab">Lab</button><button data-t="feed">Feed</button><button data-t="chat">Chat</button><button data-t="prof">Profil</button></div></nav>
+<script>
+const $=s=>document.querySelector(s),app=$('#app'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const RK=['Rusheur','Sniper','Bombardier','Support','Soutien'],RM=['Instaplayer','Freestyler','Insane-driver','Apostado','Jump style'],LB=['Général','Red Dot','Scope 2x','Scope 4x','AWM','Free Look'];
+const MUL={Rusheur:[1.15,1.1,1,.9,.8,1.1],Sniper:[.9,.85,.8,.75,.6,.9],Bombardier:[1,1,.95,.9,.8,1],Support:[.95,.95,.9,.85,.75,1],Soutien:[.9,.9,.85,.8,.7,.95],Instaplayer:[1.25,1.2,1.1,1,.9,1.15],Freestyler:[1.1,1.05,1,.95,.85,1.2],'Insane-driver':[1,1,.95,.9,.85,1.3],Apostado:[1.05,1,.95,.9,.8,1],'Jump style':[1.2,1.15,1.05,.95,.85,1.1]};
+const BR={Apple:'iPhone 16 Pro Max|8|6.9|120;iPhone 16 Pro|8|6.3|120;iPhone 16|8|6.1|60;iPhone 15 Pro Max|8|6.7|120;iPhone 15 Pro|8|6.1|120;iPhone 15 Plus|6|6.7|60;iPhone 15|6|6.1|60;iPhone 14 Pro Max|6|6.7|120;iPhone 14 Pro|6|6.1|120;iPhone 14|6|6.1|60;iPhone 13 Pro Max|6|6.7|120;iPhone 13|4|6.1|60;iPhone 12|4|6.1|60;iPhone 11|4|6.1|60;iPhone XR|3|6.1|60',
+Samsung:'Galaxy S24 Ultra|12|6.8|120;Galaxy S23|8|6.1|120;Galaxy A54|8|6.4|120;Galaxy A34|6|6.6|120;Galaxy A14|4|6.6|90;Galaxy A04|4|6.5|60',
+Xiaomi:'Redmi Note 13|8|6.67|120;Redmi Note 12|6|6.67|120;Redmi 12|4|6.79|90;POCO X6|8|6.67|120;POCO F5|8|6.67|120',
+Infinix:'Hot 40|8|6.78|120;Note 30|8|6.78|120;Zero 30|8|6.78|144',Tecno:'Spark 20|8|6.56|90;Camon 30|8|6.78|120;Pova 5|8|6.78|120',
+Oppo:'Reno 11|8|6.7|120;A78|8|6.43|90;A58|6|6.72|90',Huawei:'P30|8|6.1|60;Nova 11|8|6.7|120',Autre:''};
+const SU=[{pseudo:'Shadow_FF',bio:'Rusheur · 120 Hz',fo:1240},{pseudo:'LimeKing',bio:'Sniper, AWM only',fo:860},{pseudo:'HeadshotZ',bio:'Instaplayer',fo:3120},{pseudo:'NinjaDz',bio:'Freestyler',fo:540}];
+const seedP=()=>[{id:'s1',by:'HeadshotZ',t:'Ma sensi Instaplayer, testez-la !',ty:'sens',st:'Instaplayer',v:[148,137,124,112,88,130],lk:312,lm:[],cm:[{by:'LimeKing',tx:'Propre, je teste ce soir'}]},{id:'s2',by:'Shadow_FF',t:'Rush 1v4 avec ma nouvelle sensi',ty:'vid',lk:198,lm:[],cm:[]},{id:'s3',by:'LimeKing',t:'Sensi sniper pour AWM',ty:'sens',st:'Sniper',v:[96,88,80,72,58,92],lk:140,lm:[],cm:[]},{id:'s4',by:'NinjaDz',t:'Freestyle en room',ty:'vid',lk:77,lm:[],cm:[]}];
+let U=ls.get('ms_user',null);if(U&&!U.act)U=null;
+let P=ls.get('ms_posts',null)||seedP(),F=ls.get('ms_fol',[]),OP=new Set(),tab='home',PV='',SS={mode:'rank',style:''},batt=null,ping=null;
+const savU=()=>{ls.set('ms_user',U);if(U&&U.email){const a=ls.get('ms_accts',{});a[U.email.toLowerCase()]=U;ls.set('ms_accts',a)}},savP=()=>ls.set('ms_posts',P.map(p=>({...p,src:null}))),reg=()=>ls.get('ms_users',[]);
+const rnd=(a,b)=>Math.round(a+Math.random()*(b-a)),cl=v=>Math.max(1,Math.min(200,v));
+const dev=(b,m)=>{const r=BR[b].split(';').map(x=>x.split('|')).find(x=>x[0]===m)||['',4,6.5,60];return{ram:+r[1],inch:+r[2],hz:+r[3]}};
+function gen(st){const B=120+(U.inch-6.5)*12+(U.ram<=4?10:U.ram>=8?-4:0)+(U.hz>=120?-6:U.hz<=60?6:0),k=[1,.92,.85,.78,.6,.9];
+ const v=MUL[st].map((x,i)=>cl(Math.round(B*k[i]*x*(1+(Math.random()-.5)*.12))));
+ const dpi=U.brand==='Apple'?0:Math.round(((U.ram<=4?rnd(400,470):U.ram<=6?rnd(440,520):rnd(480,580))+(MUL[st][0]-1)*100)/10)*10;
+ return U.sens[st]={v,dpi}}
+function sync(){const l=reg().filter(x=>x.pseudo!==U.pseudo);const pb=U.pub||{};l.push({pseudo:U.pseudo,bio:U.bio,photo:U.photo,info:{m:pb.ph?U.brand+' '+U.model:'',s:pb.st?[U.rank,U.room]:[]}});ls.set('ms_users',l)}
+const av=(u,c='')=>`<div class="av ${c}" style="${u.photo?`background-image:url(${u.photo})`:''}">${u.photo?'':esc(u.pseudo[0]).toUpperCase()}</div>`;
+const likes=n=>P.filter(p=>p.by===n).reduce((a,p)=>a+p.lk+p.lm.length,0);
+const fb=n=>n===U.pseudo?'':`<button class="fb ${F.includes(n)?'on':''}" data-f="${esc(n)}">${F.includes(n)?'Abonné':'Suivre'}</button>`;
+const soc=n=>{const u=SU.find(x=>x.pseudo===n);return `<div class="grid3" style="margin-top:14px"><div><b>${u?u.fo+(F.includes(n)?1:0):0}</b><span>Abonnés</span></div><div><b>${n===U.pseudo?F.length:0}</b><span>Abonnements</span></div><div><b>${likes(n)}</b><span>J’aime</span></div></div>`};
+function login(){document.body.classList.remove("in");
+ app.innerHTML=`<div style="padding-top:28px"><img src="data:image/png;base64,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" width="64" alt="" style="display:block;margin-bottom:12px"><div class="logo t">MASTER<br><b>SENXIT</b></div><p class="mut" style="margin-top:10px">La sensibilité Free Fire adaptée à ton téléphone et à ton style.</p>
+ <div class="card" style="margin-top:22px"><h3 style="font-size:15px">Connexion</h3>
+ <label>E-mail ou identifiant iCloud<input id="em" type="email" placeholder="toi@icloud.com"></label>
+ <p class="mut" style="margin-top:8px">Déjà inscrit ? Entre seulement ton e-mail : ton compte revient. Il n’est jamais affiché.</p><label>Pseudo (unique)<input id="ps" maxlength="16" placeholder="Ton pseudo Free Fire"></label>
+ <label>Marque<select id="br">${Object.keys(BR).map(b=>`<option>${b}</option>`).join('')}</select></label>
+ <label>Modèle<select id="md"></select></label>${cust('l')}
+ <label>Style de jeu en classé<select id="rk">${RK.map(x=>`<option>${x}</option>`).join('')}</select></label>
+ <label>Style de jeu en room<select id="rm">${RM.map(x=>`<option>${x}</option>`).join('')}</select></label>
+ <div class="err" id="er"></div><button class="btn" id="go">GÉNÉRER MES SENSIS</button></div></div>`;
+ const fill=()=>$('#md').innerHTML=BR[$('#br').value].split(';').map(x=>`<option>${x.split('|')[0]}</option>`).join('');
+ fill();tgl('l');$('#br').onchange=()=>{fill();tgl('l')};$('#md').onchange=()=>tgl('l');
+ $('#go').onclick=()=>{const em=$('#em').value.trim(),ps=$('#ps').value.trim(),er=$('#er');
+  if(!/^\S+@\S+\.\S+$/.test(em))return er.textContent='E-mail invalide.';const ex=ls.get('ms_accts',{})[em.toLowerCase()];if(ex){U=ex;savU();return start()}
+  const pe=badP(ps);if(pe)return er.textContent=pe;
+  if([...SU,...reg()].some(u=>u.pseudo.toLowerCase()===ps.toLowerCase()))return er.textContent='Ce pseudo est déjà pris, choisis-en un autre.';
+  const b=$('#br').value,cm=custRead('l');if(cm.err)return er.textContent=cm.err;U={email:em,pseudo:ps,brand:b,model:cm.model,bio:'',photo:'',rank:$('#rk').value,room:$('#rm').value,sens:{},...cm.d};
+  gen(U.rank);gen(U.room);U.act={style:U.rank};savU();sync();start()}}
+function start(){$('#nav').classList.remove('hid');SS.style=U.act.style;SS.mode=RM.includes(SS.style)?'room':'rank';PV=U.pseudo;show('home');probe()}
+function show(t){tab=t;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));({home,sens:sn,feed,prof}[t])();scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{PV=U.pseudo;show(b.dataset.t)});
+async function probe(){try{if(navigator.getBattery)batt=await navigator.getBattery()}catch(e){}
+ try{const t=performance.now();await fetch(location.href,{method:'HEAD',cache:'no-store'});ping=Math.round(performance.now()-t)}catch(e){}
+ if(tab==='home')home()}
+const ring=(v,l)=>`<div><div class="ring"><svg width="76" height="76" viewBox="0 0 76 76"><circle class="bg" cx="38" cy="38" r="30"/><circle class="fg" cx="38" cy="38" r="30" style="stroke-dashoffset:${188.5*(1-v/200)}"/></svg><span style="font-size:${v>99?15:17}px">${v}</span></div><p>${l}</p></div>`;
+const dpiBox=s=>s.dpi?`<div style="margin-top:16px"><div class="mut">DPI conseillé (Android)</div><div class="t dpi">${s.dpi}</div><div class="bar"><i style="width:${s.dpi/6}%"></i></div></div>`:`<p class="mut" style="margin-top:14px">iPhone : pas de DPI à régler, seule la sensibilité compte.</p>`;
+function home(){
+ const c=navigator.connection,net=c?(c.type==='wifi'?'Wi‑Fi':c.effectiveType?c.effectiveType.toUpperCase():'Réseau'):(navigator.onLine?'En ligne':'Hors ligne'),
+ p=c&&c.rtt?c.rtt:ping,q=p==null?['Non mesuré',50]:p<60?['Excellent',95]:p<120?['Bon',72]:p<200?['Moyen',45]:['Faible',20];
+ const bl=batt?Math.round(batt.level*100):null,bt=batt?(batt.charging?'En charge':isFinite(batt.dischargingTime)?Math.floor(batt.dischargingTime/3600)+' h '+Math.round(batt.dischargingTime%3600/60)+' min':'Calcul…'):'Non dispo (iOS)';
+ const st=U.act.style,s=U.sens[st]||gen(st);
+ app.innerHTML=`<div class="hero">${av(U)}<div><div class="mut">Bienvenue</div><h1 style="font-size:20px">${esc(U.pseudo)}</h1></div></div>${soc(U.pseudo)}
+ <h2>Mon téléphone</h2><div class="grid">
+ <div class="stat"><div class="mut">Appareil</div><div class="v" style="font-size:14px">${esc(U.brand==='Apple'?U.model:U.brand+' '+U.model)}</div></div>
+ <div class="stat"><div class="mut">RAM</div><div class="v">${U.ram} Go</div></div>
+ <div class="stat"><div class="mut">Batterie</div><div class="v">${bl==null?'—':bl+'%'}</div><div class="bar"><i style="width:${bl||0}%"></i></div></div>
+ <div class="stat"><div class="mut">Autonomie</div><div class="v" style="font-size:14px">${bt}</div></div>
+ <div class="stat" style="grid-column:span 2"><div class="mut">Réseau · ${net}</div><div class="v"><span class="dot"></span>${q[0]}${p!=null?' · '+p+' ms':''}</div><div class="bar"><i style="width:${q[1]}%"></i></div></div></div>
+ <h2>Ma sensi active</h2><div class="card"><span class="chip on">${esc(st)}</span><div class="rings" style="margin-top:14px">${s.v.map((v,i)=>ring(v,LB[i])).join('')}</div>${dpiBox(s)}
+ <button class="btn" id="mg">CHANGER DE STYLE</button></div>`;
+ $('#mg').onclick=()=>show('sens')}
+function sn0(){const m=SS.mode,L=m==='rank'?RK:RM;if(!L.includes(SS.style))SS.style=m==='rank'?U.rank:U.room;
+ const s=U.sens[SS.style]||gen(SS.style),act=U.act.style===SS.style;
+ app.innerHTML=`<h1 class="logo t" style="font-size:20px">Mes sensis</h1><div class="grid" style="margin-top:14px"><button class="ghost seg ${m==='rank'?'on':''}" style="margin:0" data-m="rank">Classé</button><button class="ghost seg ${m==='room'?'on':''}" style="margin:0" data-m="room">Room</button></div>
+ <div class="chips">${L.map(x=>`<span class="chip ${x===SS.style?'on':''}" data-s="${x}">${x}</span>`).join('')}</div>
+ <div class="card"><div class="rings">${s.v.map((v,i)=>ring(v,LB[i])).join('')}</div>${dpiBox(s)}
+ <button class="btn" id="g">GÉNÉRER UNE AUTRE SENSI</button><button class="ghost" id="ac">${act?'Sensi active ✓':'Définir comme sensi active'}</button><button class="ghost" id="sh">Partager dans la communauté</button></div>
+ <p class="mut">Calculée avec ton modèle, ta RAM, la taille et la fréquence de ton écran. Teste-la en entraînement.</p>`;
+ app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{SS.mode=b.dataset.m;SS.style='';sn()});
+ app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{SS.style=b.dataset.s;sn()});
+ $('#g').onclick=()=>{gen(SS.style);savU();sn()};
+ $('#ac').onclick=()=>{U.act={style:SS.style};savU();sn()};
+ $('#sh').onclick=()=>{pubS(`Ma sensi ${SS.style}, testez-la !`,SS.style);show('feed')}}
+function pubS(t,st){const s=U.sens[st]||gen(st);P.unshift({id:'p'+Date.now(),by:U.pseudo,t,ty:'sens',st,v:s.v,dpi:s.dpi,lk:0,lm:[],cm:[]});savP()}
+function pc(p){const n=p.lk+p.lm.length,liked=p.lm.includes(U.pseudo),ph=p.by===U.pseudo?U.photo:(reg().find(x=>x.pseudo===p.by)||{}).photo;
+ const media=p.ty==='sens'?`<div class="chips" style="margin:0 0 10px"><span class="chip on">${esc(p.st)}</span>${p.dpi?`<span class="chip">DPI ${p.dpi}</span>`:''}</div><div class="grid3 mini">${p.v.map((v,i)=>`<div><b>${v}</b><span>${LB[i]}</span><div class="bar"><i style="width:${v/2}%"></i></div></div>`).join('')}</div>`:`<div class="vid">${p.src?`<video src="${p.src}" controls playsinline></video>`:'<div class="ph">▶</div>'}</div>`;
+ return `<div class="card"><div class="hero" style="gap:10px;margin-bottom:12px" data-u="${esc(p.by)}">${av({pseudo:p.by,photo:ph},'sm')}<b style="flex:1">@${esc(p.by)}</b>${fb(p.by)}</div>${media}<p style="margin:12px 0">${esc(p.t)}</p>
+ <div class="grid"><button class="ghost act ${liked?'on':''}" style="margin:0" data-lk="${p.id}">♥ ${n}</button><button class="ghost" style="margin:0" data-cm="${p.id}">Commentaires ${p.cm.length}</button></div>
+ ${OP.has(p.id)?`<div style="margin-top:10px">${p.cm.map(c=>`<p style="font-size:14px;margin-top:8px"><b>@${esc(c.by)}</b> ${esc(c.tx)}</p>`).join('')}<div style="display:grid;grid-template-columns:1fr auto;gap:8px"><input id="ci${p.id}" placeholder="Ajouter un commentaire" maxlength="120"><button class="btn" style="width:auto;padding:0 18px" data-sd="${p.id}">OK</button></div></div>`:''}</div>`}
+function list(){const q=$('#sq').value.toLowerCase().trim();
+ const us=q?[...SU,...reg()].filter(u=>u.pseudo.toLowerCase().includes(q)&&u.pseudo!==U.pseudo):[];
+ $('#usr').innerHTML=us.map(u=>`<div class="card hero" data-u="${esc(u.pseudo)}" style="padding:10px">${av(u,'sm')}<div style="flex:1"><b>@${esc(u.pseudo)}</b><div class="mut">${esc(cen(u.bio||''))}</div></div>${fb(u.pseudo)}</div>`).join('');
+ $('#feed').innerHTML=P.filter(p=>!q||(p.by+p.t+(p.st||'')).toLowerCase().includes(q)).map(pc).join('')||'<p class="mut">Aucun résultat.</p>'}
+function feed(){
+ app.innerHTML=`<h1 class="logo t" style="font-size:20px">Communauté</h1>
+ <div class="card" style="margin-top:14px"><input id="cap" maxlength="80" placeholder="Légende de ta publication" style="margin:0"><div class="grid" style="margin-top:10px"><label class="btn" style="display:block;margin:0;text-align:center;cursor:pointer;padding:14px 4px">POSTER UNE VIDÉO<input id="up" type="file" accept="video/*" class="hid"></label><button class="btn" id="ps2" style="margin:0">POSTER MA SENSI</button></div><div class="mut" style="margin-top:8px">Démo : les vidéos restent sur cet appareil.</div></div>
+ <input id="sq" placeholder="Rechercher un joueur ou un style" style="margin:0 0 12px"><div id="usr"></div><div id="feed"></div>`;
+ $('#sq').oninput=list;list();
+ $('#up').onchange=e=>{const f=e.target.files[0];if(!f)return;P.unshift({id:'p'+Date.now(),by:U.pseudo,t:$('#cap').value||'Mon gameplay',ty:'vid',src:URL.createObjectURL(f),lk:0,lm:[],cm:[]});savP();feed()};
+ $('#ps2').onclick=()=>{pubS($('#cap').value||`Ma sensi ${U.act.style}`,U.act.style);feed()}}
+function prof(){const n=PV||U.pseudo,me=n===U.pseudo,u=me?U:[...SU,...reg()].find(x=>x.pseudo===n)||{pseudo:n,bio:''};
+ app.innerHTML=`${me?'':'<button class="ghost" id="bk" style="margin:0 0 12px">← Retour</button>'}<div class="card" style="text-align:center">
+ ${me?`<label style="margin:0;cursor:pointer;display:inline-block">${av(u)}<input id="ph" type="file" accept="image/*" class="hid"></label>`:`<div style="display:inline-block">${av(u)}</div>`}
+ <h1 style="font-size:18px;margin-top:10px">@${esc(n)}</h1>${me?`<div style="margin-top:8px"><span class="chip">${esc(U.model)}</span> <span class="chip">${esc(U.rank)}</span> <span class="chip">${esc(U.room)}</span></div><label style="color:var(--tx);display:flex;gap:10px;align-items:center;text-align:left;margin-top:12px"><input type="checkbox" data-pub="ph" ${U.pub&&U.pub.ph?'checked':''} style="width:auto;margin:0">Montrer mon téléphone aux autres</label><label style="color:var(--tx);display:flex;gap:10px;align-items:center;text-align:left"><input type="checkbox" data-pub="st" ${U.pub&&U.pub.st?'checked':''} style="width:auto;margin:0">Montrer mes styles de jeu</label><div class="mut" style="text-align:left;margin-top:6px">Privé par défaut : toi seul(e) vois ces infos.</div>`:`<div class="mut">${esc(cen(u.bio||''))}</div>${chipsOf(u)}<div style="margin-top:10px">${fb(n)} <button class="fb on" data-rp="${esc(n)}">Signaler</button></div>`}
+ ${soc(n)}
+ ${me?`<label style="text-align:left">Bio<textarea id="bio" rows="3" maxlength="120" placeholder="Parle de toi (tu peux y mettre ton e-mail si tu veux)">${esc(U.bio)}</textarea></label><button class="btn" id="sv">ENREGISTRER</button><button class="ghost" id="lo">Se déconnecter</button><button class="ghost" data-del style="color:#ff6b6b">Supprimer mon compte</button>`:''}</div>
+ <h2>Publications</h2>${P.filter(p=>p.by===n).map(pc).join('')||'<p class="mut">Aucune publication pour l’instant.</p>'}`;
+ if(!me){$('#bk').onclick=()=>{PV=U.pseudo;show('feed')};return}
+ $('#ph').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,160,160);U.photo=c.toDataURL('image/jpeg',.7);savU();sync();prof()};im.src=r.result};r.readAsDataURL(f)};
+ $('#sv').onclick=()=>{U.bio=$('#bio').value;savU();sync();$('#sv').textContent='ENREGISTRÉ ✓'};
+ $('#lo').onclick=()=>{U=null;try{localStorage.removeItem('ms_user')}catch(e){}$('#nav').classList.add('hid');login()}}
+app.onclick=e=>{const t=e.target.closest('[data-f],[data-lk],[data-cm],[data-sd],[data-u]');if(!t)return;const d=t.dataset,keep=scrollY;
+ if(d.f!==undefined){F=F.includes(d.f)?F.filter(x=>x!==d.f):[...F,d.f];ls.set('ms_fol',F)}
+ else if(d.lk){const p=P.find(x=>x.id===d.lk),i=p.lm.indexOf(U.pseudo);i<0?p.lm.push(U.pseudo):p.lm.splice(i,1);savP()}
+ else if(d.cm){OP.has(d.cm)?OP.delete(d.cm):OP.add(d.cm)}
+ else if(d.sd){const p=P.find(x=>x.id===d.sd),v=$('#ci'+d.sd).value.trim();if(!v)return;p.cm.push({by:U.pseudo,tx:v});savP()}
+ else if(d.u){PV=d.u;show('prof');return}
+ if(tab==='feed'){const q=$('#sq').value;list()}else if(tab==='prof')prof();else home();scrollTo(0,keep)};
+
+const BAD=['connard','connasse','salope','pute','encule','nique','fdp','ntm','batard','negro','nigger','nigga','bougnoule','youpin','pede','pd','bitch','cunt','faggot','whore','nazi'];
+const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/0/g,'o').replace(/[1!]/g,'i').replace(/3/g,'e').replace(/[4@]/g,'a').replace(/[5$]/g,'s');
+const bad=n=>BAD.some(b=>n===b||(b.length>=5&&n.startsWith(b)));
+const cen=t=>String(t).split(/(\s+)/).map(w=>{const n=norm(w).replace(/[^a-z]/g,'');return n&&bad(n)?'*'.repeat(Math.min(w.length,6)):w}).join('');
+function badP(p){const n=norm(p).replace(/[^a-z]/g,'');if(!/^[A-Za-z0-9][A-Za-z0-9_.]{2,15}$/.test(p))return'Pseudo : 3 à 16 caractères, lettres, chiffres, _ ou . seulement.';if(/(.)\1{3,}/.test(p)||/^\d+$/.test(p))return'Ce pseudo semble bizarre, choisis-en un autre.';if(BAD.some(b=>b.length>=5?n.includes(b):n===b))return'Ce pseudo n’est pas accepté.';return''}
+const day=()=>new Date().toISOString().slice(0,10),bs=d=>120+(d.inch-6.5)*12+(d.ram<=4?10:d.ram>=8?-4:0)+(d.hz>=120?-6:d.hz<=60?6:0);
+function reportUI(w){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="card"><h3 style="font-size:14px">Signaler @${esc(w)}</h3><select id="rr"><option>Pseudo ou informations bizarres</option><option>Insultes ou harcèlement</option><option>Spam ou arnaque</option><option>Autre</option></select><button class="btn" id="rs1">ENVOYER</button><button class="ghost" id="rc">Annuler</button></div>`;document.body.appendChild(o);
+ $('#rc').onclick=()=>o.remove();$('#rs1').onclick=()=>{const l=ls.get('ms_rep',[]);l.push({who:w,by:U.pseudo,why:$('#rr').value,d:day()});ls.set('ms_rep',l);o.innerHTML='<div class="card"><p>Merci, ton signalement est enregistré.</p><button class="btn" id="ok">OK</button></div>';$('#ok').onclick=()=>o.remove()}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-rp]');if(t){e.stopPropagation();reportUI(t.dataset.rp)}},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fb]');if(b&&U&&U.lab){U.lab.runs[0].fb=b.dataset.fb;savU();LR='<p class="mut" style="margin-top:10px">Journal mis à jour ✓</p>';lab()}});
+function show(t){tab=t;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));({home,sens:sn,lab,feed,chat,prof}[t])();scrollTo(0,0)}
+function home(){const st=U.act.style,s=U.sens[st]||gen(st),pw=Math.min(100,Math.round(U.ram*6+U.hz/3));
+ app.innerHTML=`<div class="hero">${av(U)}<div><div class="mut">Bienvenue</div><h1 style="font-size:20px">${esc(U.pseudo)}</h1></div></div>
+ <h2>Mon téléphone</h2><div class="grid"><div class="stat" style="grid-column:span 2"><div class="mut">Appareil</div><div class="v" style="font-size:15px">${esc(U.brand==='Apple'?U.model:U.brand+' '+U.model)}</div></div>
+ <div class="stat"><div class="mut">RAM</div><div class="v">${U.ram} Go</div><div class="bar"><i style="width:${U.ram/12*100}%"></i></div></div>
+ <div class="stat"><div class="mut">Écran</div><div class="v" style="font-size:15px">${U.inch}″ · ${U.hz} Hz</div><div class="bar"><i style="width:${U.hz/1.44}%"></i></div></div>
+ <div class="stat" style="grid-column:span 2"><div class="mut">Puissance pour jouer (estimation)</div><div class="v">${pw}/100</div><div class="bar"><i style="width:${pw}%"></i></div></div></div>
+ <p class="mut" style="margin-top:8px">Données de la version la plus courante du modèle.</p>
+ <h2>Ma sensi active</h2><div class="card"><span class="chip on">${esc(st)}</span><div class="rings" style="margin-top:14px">${s.v.map((v,i)=>ring(v,LB[i])).join('')}</div>${dpiBox(s)}<button class="btn" id="mg">CHANGER DE STYLE</button></div>`;
+ $('#mg').onclick=()=>show('sens')}
+function pc(p){const n=p.lk+p.lm.length,liked=p.lm.includes(U.pseudo),ph=p.by===U.pseudo?U.photo:(reg().find(x=>x.pseudo===p.by)||{}).photo;
+ const media=p.ty==='sens'?`<div class="chips" style="margin:0 0 10px"><span class="chip on">${esc(p.st)}</span>${p.dpi?`<span class="chip">DPI ${p.dpi}</span>`:''}</div><div class="grid3 mini">${p.v.map((v,i)=>`<div><b>${v}</b><span>${LB[i]}</span><div class="bar"><i style="width:${v/2}%"></i></div></div>`).join('')}</div>`:`<div class="vid">${p.src?`<video src="${p.src}" controls playsinline></video>`:'<div class="ph">▶</div>'}</div>`;
+ return `<div class="card"><div class="hero" style="gap:10px;margin-bottom:12px" data-u="${esc(p.by)}">${av({pseudo:p.by,photo:ph},'sm')}<b style="flex:1">@${esc(p.by)}</b>${fb(p.by)}${p.by===U.pseudo?'':`<button class="fb on" data-rp="${esc(p.by)}">Signaler</button>`}</div>${media}<p style="margin:12px 0">${esc(cen(p.t))}</p>
+ <div class="grid"><button class="ghost act ${liked?'on':''}" style="margin:0" data-lk="${p.id}">♥ ${n}</button><button class="ghost" style="margin:0" data-cm="${p.id}">Commentaires ${p.cm.length}</button></div>
+ ${OP.has(p.id)?`<div style="margin-top:10px">${p.cm.map(c=>`<p style="font-size:14px;margin-top:8px"><b>@${esc(c.by)}</b> ${esc(cen(c.tx))}</p>`).join('')}<div style="display:grid;grid-template-columns:1fr auto;gap:8px"><input id="ci${p.id}" placeholder="Ajouter un commentaire" maxlength="120"><button class="btn" style="width:auto;padding:0 18px" data-sd="${p.id}">OK</button></div></div>`:''}</div>`}
+let RKS=false;
+function list(){const q=$('#sq').value.toLowerCase().trim();
+ const us=q?[...SU,...reg()].filter(u=>u.pseudo.toLowerCase().includes(q)&&u.pseudo!==U.pseudo):[];
+ $('#usr').innerHTML=`<span class="chip ${RKS?'on':''}" data-rk style="display:inline-block;margin-bottom:12px">Classement des sensis</span>`+us.map(u=>`<div class="card hero" data-u="${esc(u.pseudo)}" style="padding:10px">${av(u,'sm')}<div style="flex:1"><b>@${esc(u.pseudo)}</b><div class="mut">${esc(cen(u.bio||''))}</div></div>${fb(u.pseudo)}</div>`).join('');
+ $('[data-rk]').onclick=()=>{RKS=!RKS;list()};
+ let f=P.filter(p=>!q||(p.by+p.t+(p.st||'')).toLowerCase().includes(q));if(RKS)f=f.filter(p=>p.ty==='sens').sort((a,b)=>b.lk+b.lm.length-a.lk-a.lm.length);
+ $('#feed').innerHTML=f.map(pc).join('')||'<p class="mut">Aucun résultat.</p>'}
+/* Outils sensi */
+const sel=(id,l,o)=>`<label>${l}<select id="${id}">${o.map(x=>`<option>${x}</option>`).join('')}</select></label>`;
+const mo=(b,m)=>BR[b].split(';').map(x=>x.split('|')[0]).map(x=>`<option ${x==m?'selected':''}>${x}</option>`).join('');
+const bo=(id,b)=>`<select id="${id}">${Object.keys(BR).map(x=>`<option ${x==b?'selected':''}>${x}</option>`).join('')}</select>`;
+function sn(){const t=SS.tool||'st';if(t==='st')sn0();else app.innerHTML=t==='ai'?aiH():cvH();
+ app.insertAdjacentHTML('afterbegin',`<div class="chips" style="margin-top:0">${[['st','Styles'],['ai','Assistant'],['cv','Convertir']].map(([k,l])=>`<span class="chip ${t===k?'on':''}" data-tl="${k}">${l}</span>`).join('')}</div>`);
+ app.querySelectorAll('[data-tl]').forEach(b=>b.onclick=()=>{SS.tool=b.dataset.tl;sn()});if(t==='ai')aiB();if(t==='cv')cvB()}
+const aiH=()=>`<div class="card"><h3 style="font-size:15px">Sensi AI</h3><p class="mut" style="margin-top:6px">Ton téléphone est déjà connu : ${esc(U.model)}.</p>${sel('q1','Tu joues à combien de doigts ?',['2 doigts','3 doigts','4 doigts'])}${sel('q2','Tu préfères…',['Le rush','Le combat à distance'])}${sel('q3','Ton problème',['Je dépasse la tête','Je n’arrive pas à monter le viseur','Aucun problème'])}<button class="btn" id="aig">GÉNÉRER MA CONFIG</button></div><div id="aio"></div>`;
+function aiB(){$('#aig').onclick=()=>{const f=parseInt($('#q1').value),rush=$('#q2').selectedIndex==0,pb=$('#q3').selectedIndex,sv=JSON.stringify(U.sens),b=gen(rush?'Rusheur':'Sniper');U.sens=JSON.parse(sv);
+ const m=(f==2?1.08:f==4?.95:1)*(pb==0?.9:pb==1?1.1:1),v=b.v.map(x=>cl(Math.round(x*m))),w=[`Base de ton ${U.model} (${U.ram} Go, ${U.hz} Hz), ${f==2?'+8 % car à 2 doigts tu bouges moins vite':f==4?'−5 % car à 4 doigts tu as plus de contrôle':'réglage standard pour 3 doigts'}.`,`Un peu plus bas que le général pour rester stable ${rush?'en rush':'en duel'}.`,'Le zoom ralentit déjà le mouvement.','Plus bas pour viser loin sans trembler.','Très bas pour un tir précis.','Pour regarder autour sans te perdre.'];
+ $('#aio').innerHTML=`<div class="card"><div class="rings">${v.map((x,i)=>ring(x,LB[i])).join('')}</div>${pb<2?`<p style="margin-top:14px">${pb==0?'Pour ne plus dépasser la tête, j’ai baissé tout de 10 %.':'Pour monter le viseur plus facilement, j’ai augmenté tout de 10 %.'}</p>`:''}${v.map((x,i)=>`<p style="margin-top:8px;font-size:14px"><b>${LB[i]} ${x}</b> · ${w[i]}</p>`).join('')}${dpiBox(b)}<button class="btn" id="aia">DÉFINIR COMME SENSI ACTIVE</button><p class="mut" style="margin-top:10px">Analyse de capture d’écran : pas possible ici pour l’instant.</p></div>`;
+ $('#aia').onclick=()=>{U.sens.Assistant={v,dpi:b.dpi};U.act={style:'Assistant'};savU();$('#aia').textContent='ACTIVÉE ✓'}}}
+const cvH=()=>`<div class="card"><h3 style="font-size:15px">Convertisseur</h3><label>Ancien téléphone${bo('ob','Samsung')}<select id="om">${mo('Samsung','')}</select></label><label>Nouveau téléphone${bo('nb',U.brand)}<select id="nm">${mo(U.brand,U.model)}</select></label><label>Tes valeurs actuelles</label><div class="grid3" style="margin-top:8px">${LB.map((l,i)=>`<div><input id="cv${i}" type="number" min="1" max="200" placeholder="${l}" style="margin:0;padding:10px"></div>`).join('')}</div><button class="btn" id="cvg">CONVERTIR</button><p class="mut" style="margin-top:10px">Estimation : deux appareils peuvent réagir différemment avec les mêmes valeurs.</p></div><div id="cvo"></div>
+ <div class="card"><h3 style="font-size:14px">Historique</h3>${(U.conv||[]).map(c=>`<p class="mut" style="margin-top:8px">${c.d} · ${c.a} → ${c.b}<br>Avant : ${c.o.join(' / ')}<br>Après : ${c.n.join(' / ')}</p>`).join('')||'<p class="mut" style="margin-top:8px">Aucune conversion.</p>'}</div>`;
+function cvB(){const fl=(b,m)=>{$(m).innerHTML=mo($(b).value,'')};$('#ob').onchange=()=>fl('#ob','#om');$('#nb').onchange=()=>fl('#nb','#nm');
+ $('#cvg').onclick=()=>{const o=LB.map((l,i)=>+$('#cv'+i).value);if(o.some(x=>!Number.isFinite(x)||x<1||x>200))return $('#cvo').innerHTML='<p class="err">Entre 6 valeurs entre 1 et 200.</p>';
+ const f=bs(dev($('#nb').value,$('#nm').value))/bs(dev($('#ob').value,$('#om').value)),n=o.map(x=>cl(Math.round(x*f)));U.conv=[{d:day(),a:$('#om').value,b:$('#nm').value,o,n},...(U.conv||[])].slice(0,10);savU();
+ $('#cvo').innerHTML=`<div class="card"><div class="rings">${n.map((x,i)=>ring(x,LB[i])).join('')}</div></div>`}}
+/* Sensi Lab */
+const GOALS=[['Score de 500 ou plus',r=>r.score>=500],['Précision de 85 % ou plus',r=>r.acc>=.85],['Moins de 1 dépassement par cible',r=>r.flips<1],['Temps moyen sous 2,2 s',r=>r.t<2.2]];
+let G={},LR='',labRAF=0;
+function lab(){G.on=false;U.lab=U.lab||{runs:[],done:'',streak:0,last:''};const L=U.lab,g=(U.sens[U.act.style]||gen(U.act.style)).v[0],gi=Math.floor(Date.now()/864e5)%4;
+ app.innerHTML=`<h1 class="logo t" style="font-size:20px">Sensi Lab</h1><p class="mut" style="margin-top:6px">Un simulateur pour comparer tes réglages, pas le moteur exact de Free Fire. Glisse pour viser, appuie sur TIR.</p>
+ <div class="card" style="margin-top:12px"><div class="mut">Sensibilité testée : <b id="lv" style="color:var(--lime)">${g}</b></div><input id="ls" type="range" min="20" max="200" value="${g}" style="padding:0"><canvas id="cv" width="340" height="300" style="margin-top:10px"></canvas>
+ <div class="grid" style="margin-top:10px"><button class="btn" id="st" style="margin:0">DÉMARRER</button><button class="btn" id="fi" style="margin:0;background:#fff">TIR</button></div><div id="rs">${LR}</div></div>
+ <div class="card"><h3 style="font-size:14px">Défi du jour</h3><p style="margin-top:8px">${GOALS[gi][0]}</p><p class="mut" style="margin-top:6px">${L.done===day()?'Réussi ✓':'À relever'} · Série : ${L.streak} jour(s)</p></div>
+ <div class="card"><h3 style="font-size:14px">Progression</h3><div style="display:flex;gap:6px;align-items:flex-end;height:70px;margin-top:10px">${L.runs.slice(0,8).reverse().map(r=>`<div style="flex:1;background:var(--lime);height:${Math.max(4,r.score*.07)}px;border-radius:5px"></div>`).join('')||'<span class="mut">Aucun test.</span>'}</div>${L.runs.slice(0,5).map(r=>`<p class="mut" style="margin-top:8px">${r.d} · sensi ${r.s} · ${r.score} pts${r.fb?' · '+r.fb:''}</p>`).join('')}</div>`;
+ const cv=$('#cv'),c=cv.getContext('2d');let dn=null;
+ $('#ls').oninput=e=>$('#lv').textContent=e.target.value;
+ const spawn=()=>{const a=Math.random()*6.28,d=110+Math.random()*260;G.t={x:G.x+Math.cos(a)*d,y:G.y+Math.sin(a)*d};G.t0=performance.now();G.ms=0;G.f=0;G.sg=[Math.sign(G.t.x-G.x),Math.sign(G.t.y-G.y)]};
+ const draw=()=>{c.clearRect(0,0,340,300);c.strokeStyle='#1c1c1c';for(let i=-G.x%40;i<340;i+=40){c.beginPath();c.moveTo(i,0);c.lineTo(i,300);c.stroke()}for(let i=-G.y%40;i<300;i+=40){c.beginPath();c.moveTo(0,i);c.lineTo(340,i);c.stroke()}
+  const tx=G.t.x-G.x+170,ty=G.t.y-G.y+150,px=Math.max(12,Math.min(328,tx)),py=Math.max(12,Math.min(288,ty)),In=tx==px&&ty==py;
+  c.beginPath();c.arc(px,py,In?24:7,0,6.3);c.strokeStyle='#eee';c.lineWidth=2;c.stroke();if(In){c.beginPath();c.arc(px,py,8,0,6.3);c.fillStyle='#c6ff00';c.fill()}
+  c.strokeStyle='#c6ff00';c.lineWidth=1.5;c.beginPath();c.moveTo(150,150);c.lineTo(190,150);c.moveTo(170,130);c.lineTo(170,170);c.stroke();c.fillStyle='#888';c.font='12px sans-serif';c.fillText(G.h+'/10 · '+G.sc+' pts',10,18)};
+ const loop=()=>{if(G.on){draw();labRAF=requestAnimationFrame(loop)}};
+ $('#st').onclick=()=>{cancelAnimationFrame(labRAF);LR='';$('#rs').innerHTML='';G={on:true,x:0,y:0,h:0,m:0,tt:0,fl:0,sc:0};spawn();loop()};
+ cv.onpointerdown=e=>{dn=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointerup=cv.onpointercancel=()=>dn=null;
+ cv.onpointermove=e=>{if(!dn||!G.on)return;const k=$('#ls').value/100*1.3*340/cv.getBoundingClientRect().width;G.x+=(e.clientX-dn[0])*k;G.y+=(e.clientY-dn[1])*k;dn=[e.clientX,e.clientY];
+  [G.t.x-G.x,G.t.y-G.y].forEach((v,i)=>{const s=Math.sign(v);if(s&&G.sg[i]&&s!==G.sg[i])G.f++;if(s)G.sg[i]=s})};
+ $('#fi').onclick=()=>{if(!G.on)return;if(Math.hypot(G.t.x-G.x,G.t.y-G.y)<24){const t=(performance.now()-G.t0)/1000;G.sc+=Math.max(10,Math.round(100-t*12-G.ms*10));G.h++;G.tt+=t;G.fl+=G.f;G.h>=10?fin():spawn()}else{G.m++;G.ms++}};
+ const fin=()=>{G.on=false;const r={d:day(),s:+$('#ls').value,score:G.sc,flips:+(G.fl/10).toFixed(1),t:+(G.tt/10).toFixed(1),acc:10/(10+G.m)};L.runs.unshift(r);
+  if(GOALS[gi][1](r)&&L.done!==day()){L.streak=L.last===new Date(Date.now()-864e5).toISOString().slice(0,10)?L.streak+1:1;L.done=day();L.last=day()}
+  const n=L.runs.filter(x=>x.s===r.s).length,adv=r.acc<.7?'Beaucoup de tirs ratés : ralentis et vise calmement, une sensi un peu plus basse peut aider.':r.flips>=1.5?'Ton mouvement est rapide, mais tu as tendance à dépasser la cible. Essaie de diminuer légèrement ta sensibilité générale (environ 10 %).':r.flips<.6&&r.t>2.2?'Tu es précis mais lent à atteindre la cible. Essaie d’augmenter un peu ta sensibilité générale (environ 10 %).':'Bon équilibre entre vitesse et précision. Garde ce réglage et vérifie-le sur plusieurs sessions.';
+  LR=`<div style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px"><div class="t" style="font-size:20px;color:var(--lime)">${r.score} pts</div><p class="mut">Précision ${Math.round(r.acc*100)} % · ${r.t} s par cible · ${r.flips} dépassement(s) par cible</p><p style="margin-top:8px">${adv}</p>${n>=5?`<p class="mut" style="margin-top:6px">${n} sessions avec cette sensi : c’est le moment de l’évaluer.</p>`:''}<p class="mut" style="margin:10px 0 6px">Ta sensi te semble :</p><div class="chips" style="margin:0"><span class="chip" data-fb="Mieux">Mieux</span><span class="chip" data-fb="Pareil">Pareil</span><span class="chip" data-fb="Moins bien">Moins bien</span></div></div>`;savU();lab()};
+ G.t=G.t||{x:0,y:0};G.x=G.x||0;G.y=G.y||0;G.h=G.h||0;G.sc=G.sc||0;draw()}
+/* Messages */
+let CH=ls.get('ms_chats',[]),CO=null;const savC=()=>ls.set('ms_chats',CH);
+function chat(){const c=CH.find(x=>x.id===CO);if(c)return room(c);
+ const cand=[...new Set([...F,...SU.map(x=>x.pseudo),...reg().map(x=>x.pseudo)])].filter(x=>x!==U.pseudo);
+ app.innerHTML=`<h1 class="logo t" style="font-size:20px">Messages</h1><p class="mut" style="margin-top:6px">Démo : les messages restent sur cet appareil, les autres joueurs ne les reçoivent pas encore.</p>
+ <div class="card" style="margin-top:12px"><h3 style="font-size:14px">Nouvelle discussion</h3><input id="gn" maxlength="24" placeholder="Nom du groupe (si groupe)"><div style="max-height:150px;overflow:auto;margin-top:10px">${cand.map(x=>`<label style="display:flex;gap:10px;align-items:center;margin:6px 0;color:var(--tx)"><input type="checkbox" value="${esc(x)}" style="width:auto;margin:0">@${esc(x)}${F.includes(x)?' <span class="chip on" style="padding:2px 8px">suivi</span>':''}</label>`).join('')}</div><div class="err" id="ce"></div><button class="btn" id="cn" style="margin-top:6px">CRÉER</button></div>
+ ${CH.map(c=>`<div class="card" data-o="${c.id}" style="cursor:pointer"><b>${esc(c.g?cen(c.name):c.m.find(x=>x!==U.pseudo))}</b>${c.g?` <span class="chip">${c.m.length} membres</span>`:''}<div class="mut" style="margin-top:4px">${c.msgs.length?esc(cen(c.msgs[c.msgs.length-1].tx)).slice(0,60):'Aucun message'}</div></div>`).join('')}`;
+ app.querySelectorAll('[data-o]').forEach(e=>e.onclick=()=>{CO=e.dataset.o;chat()});
+ $('#cn').onclick=()=>{const m=[...app.querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value),g=m.length>1,nm=$('#gn').value.trim();
+  if(!m.length)return $('#ce').textContent='Choisis au moins un joueur.';if(g&&nm.length<2)return $('#ce').textContent='Donne un nom au groupe.';
+  const ex=!g&&CH.find(x=>!x.g&&x.m.includes(m[0]));if(ex)CO=ex.id;else{const c={id:'c'+Date.now(),g,name:nm,m:[U.pseudo,...m],msgs:[]};CH.unshift(c);CO=c.id;savC()}chat()}}
+function room(c){app.innerHTML=`<button class="ghost" id="bk" style="margin:0 0 12px">← Retour</button><h1 style="font-size:17px">${esc(c.g?cen(c.name):c.m.find(x=>x!==U.pseudo))}</h1><div class="mut">${c.m.map(x=>'@'+esc(x)).join(' · ')}</div><div style="margin:14px 0">${c.msgs.map(x=>`<div class="b ${x.by===U.pseudo?'me':''}">${c.g&&x.by!==U.pseudo?`<b>@${esc(x.by)}</b><br>`:''}${esc(cen(x.tx))}</div>`).join('')||'<p class="mut">Écris le premier message.</p>'}</div><div style="display:grid;grid-template-columns:1fr auto;gap:8px"><input id="mt" maxlength="300" placeholder="Message" style="margin:0"><button class="btn" id="ms" style="width:auto;margin:0;padding:0 18px">OK</button></div>`;
+ $('#bk').onclick=()=>{CO=null;chat()};$('#ms').onclick=()=>{const v=$('#mt').value.trim();if(!v)return;c.msgs.push({by:U.pseudo,tx:v});savC();room(c);scrollTo(0,9e5)}}
+
+const chipsOf=u=>{const i=u.info||{},a=[i.m,...(i.s||[])].filter(Boolean);return a.length?`<div style="margin-top:8px">${a.map(x=>`<span class="chip">${esc(x)}</span>`).join(' ')}</div>`:''};
+document.addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(!d)return;if(!d.dataset.ok){d.dataset.ok=1;d.textContent='Confirmer la suppression définitive';return}
+ const a=ls.get('ms_accts',{});delete a[U.email.toLowerCase()];ls.set('ms_accts',a);ls.set('ms_users',reg().filter(x=>x.pseudo!==U.pseudo));P=P.filter(p=>p.by!==U.pseudo);savP();CH=[];savC();U=null;try{localStorage.removeItem('ms_user')}catch(x){}$('#nav').classList.add('hid');login()});
+
+function show(t){if(t!=='lab'){G.on=false;cancelAnimationFrame(labRAF)}tab=t;document.body.classList.add('in');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));({home,sens:sn,lab,feed,chat,prof}[t])();bellUp();scrollTo(0,0)}
+function prof(){const n=PV||U.pseudo,me=n===U.pseudo,u=me?U:[...SU,...reg()].find(x=>x.pseudo===n)||{pseudo:n,bio:''},ch=me?{info:{m:U.brand+' '+U.model,s:[U.rank,U.room]}}:u;
+ app.innerHTML=`${me?'':'<button class="ghost" id="bk" style="margin:0 0 12px">← Retour</button>'}<div class="card" style="text-align:center">${av(u)}<h1 style="font-size:18px;margin-top:10px">@${esc(n)}</h1><div class="mut" style="margin-top:4px">${esc(cen(u.bio||''))}</div>${chipsOf(ch)}${soc(n)}${me?`<button class="btn" id="ed">MODIFIER LE PROFIL</button><button class="ghost" id="lo">Se déconnecter</button><button class="ghost" data-del style="color:#ff6b6b">Supprimer mon compte</button>`:`<div style="margin-top:12px">${fb(n)} <button class="fb on" data-rp="${esc(n)}">Signaler</button></div>`}</div><h2>Publications</h2>${P.filter(p=>p.by===n).map(pc).join('')||'<p class="mut">Aucune publication pour l’instant.</p>'}`;
+ if(!me){$('#bk').onclick=()=>{PV=U.pseudo;show('feed')};return}
+ $('#ed').onclick=editP;$('#lo').onclick=()=>{U=null;try{localStorage.removeItem('ms_user')}catch(e){}$('#nav').classList.add('hid');login()}}
+const opt=(L,v)=>L.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join(''),pck=(id,l,v)=>`<label style="color:var(--tx);display:flex;gap:10px;align-items:center;margin-top:12px"><input type="checkbox" id="${id}" ${v?'checked':''} style="width:auto;margin:0">${l}</label>`;
+function editP(){const pb=U.pub||{};
+ app.innerHTML=`<button class="ghost" id="bk" style="margin:0 0 12px">← Retour</button><h1 class="logo t" style="font-size:18px">Modifier le profil</h1>
+ <div class="card" style="margin-top:12px;text-align:center"><label style="margin:0;cursor:pointer;display:inline-block">${av(U)}<input id="ph" type="file" accept="image/*" class="hid"></label><div class="mut" style="margin-top:6px">Touche la photo pour la changer</div></div>
+ <div class="card"><label style="margin:0">Pseudo (nom d’utilisateur)<input id="ep" maxlength="16" value="${esc(U.pseudo)}"></label><label>Bio<textarea id="eb" rows="3" maxlength="120" placeholder="Parle de toi (tu peux y mettre ton e-mail si tu veux)">${esc(U.bio)}</textarea></label></div>
+ <div class="card"><label style="margin:0">Marque<select id="eB">${opt(Object.keys(BR),U.brand)}</select></label><label>Modèle<select id="eM">${mo(U.brand,KN(U)?U.model:OT)}</select></label>${cust('e',U)}<label>Style de jeu en classé<select id="eR">${opt(RK,U.rank)}</select></label><label>Style de jeu en room<select id="eO">${opt(RM,U.room)}</select></label></div>
+ <div class="card"><h3 style="font-size:14px">Visibilité</h3>${pck('v1','Montrer ma marque et mon modèle aux autres',pb.ph)}${pck('v2','Montrer mes styles de jeu aux autres',pb.st)}<div class="mut" style="margin-top:8px">Privé par défaut : toi seul(e) vois ces infos.</div></div><div class="err" id="ee"></div><button class="btn" id="es">ENREGISTRER</button>`;
+ $('#bk').onclick=()=>show('prof');$('#eB').onchange=()=>{$('#eM').innerHTML=mo($('#eB').value,'');tgl('e')};$('#eM').onchange=()=>tgl('e');tgl('e');
+ $('#ph').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,160,160);U.photo=c.toDataURL('image/jpeg',.7);savU();sync();const a=app.querySelector('.av');a.style.backgroundImage=`url(${U.photo})`;a.textContent=''};im.src=r.result};r.readAsDataURL(f)};
+ $('#es').onclick=()=>{const np=$('#ep').value.trim(),er=$('#ee'),op=U.pseudo;
+  if(np!==op){const e=badP(np);if(e)return er.textContent=e;if([...SU,...reg()].some(u=>u.pseudo.toLowerCase()===np.toLowerCase()&&u.pseudo!==op))return er.textContent='Ce pseudo est déjà pris, choisis-en un autre.';
+   P.forEach(p=>{if(p.by===op)p.by=np;p.lm=p.lm.map(x=>x===op?np:x);p.cm.forEach(c=>{if(c.by===op)c.by=np})});CH.forEach(c=>{c.m=c.m.map(x=>x===op?np:x);c.msgs.forEach(m=>{if(m.by===op)m.by=np})});ls.set('ms_users',reg().filter(x=>x.pseudo!==op));U.pseudo=np;savP();savC()}
+  const b=$('#eB').value,cm=custRead('e');if(cm.err)return er.textContent=cm.err;const m=cm.model,r=$('#eR').value,o=$('#eO').value,ol=[U.rank,U.room];
+  if(b!==U.brand||m!==U.model||cm.d.ram!==U.ram||cm.d.hz!==U.hz||cm.d.inch!==U.inch){Object.assign(U,{brand:b,model:m},cm.d);U.sens={}}
+  if(U.act.style===ol[0]&&r!==ol[0])U.act={style:r};if(U.act.style===ol[1]&&o!==ol[1])U.act={style:o};
+  U.rank=r;U.room=o;U.bio=$('#eb').value;U.pub={ph:$('#v1').checked,st:$('#v2').checked};[r,o].forEach(x=>{if(!U.sens[x])gen(x)});if(!U.sens[U.act.style])U.act={style:r};
+  savU();sync();show('prof')}}
+function notifs(){const n=[],me=U.pseudo,L=U.lab||{runs:[],done:''};
+ CH.forEach(c=>c.msgs.forEach((m,i)=>{if(m.by!==me)n.push({id:`m:${c.id}:${i}`,ty:'friend',tx:`@${m.by} : ${cen(m.tx)}`})}));
+ P.forEach(p=>{if(F.includes(p.by))n.push({id:'fp:'+p.id,ty:'friend',tx:`@${p.by} a publié : ${cen(p.t)}`});
+  if(p.by===me){p.lm.filter(x=>x!==me).forEach(x=>n.push({id:`l:${p.id}:${x}`,ty:'video',tx:`@${x} a aimé ta publication`}));p.cm.forEach((c,i)=>{if(c.by!==me)n.push({id:`c:${p.id}:${i}`,ty:'video',tx:`@${c.by} a commenté : ${cen(c.tx)}`})})}});
+ n.push({id:'w',ty:'sys',tx:'Bienvenue sur Master Senxit. Teste ta sensi dans le Lab avant de jouer.'});
+ if(L.done!==day())n.push({id:'d:'+day(),ty:'sys',tx:'Ton défi du jour t’attend dans le Lab.'});
+ const k={};L.runs.forEach(r=>k[r.s]=(k[r.s]||0)+1);Object.keys(k).forEach(x=>{if(k[x]>=5)n.push({id:'e:'+x,ty:'sys',tx:`${k[x]} sessions avec la sensi ${x} : pense à l’évaluer.`})});
+ return n.filter(x=>!(U.nd||[]).includes(x.id))}
+const bellUp=()=>{const n=U?notifs().length:0,e=$('#bd');if(e){e.textContent=n>9?'9+':n;e.style.display=n?'block':'none'}};
+let NF='all';
+function notifUI(){let o=$('.ov.np');if(!o){o=document.createElement('div');o.className='ov np';o.style.alignItems='start';document.body.appendChild(o);o.onclick=e=>{if(e.target===o)o.remove()}}
+ const l=notifs().filter(x=>NF=='all'||x.ty==NF),T={friend:'Amis',video:'Vidéos',sys:'Système'};
+ o.innerHTML=`<div class="card" style="margin-top:50px;max-height:80vh;overflow:auto"><div class="hero" style="justify-content:space-between"><h3 style="font-size:15px">Notifications</h3><button class="fb" id="nc">Tout effacer</button></div><div class="chips">${[['all','Tout'],['friend','Amis'],['video','Vidéos'],['sys','Système']].map(([k,v])=>`<span class="chip ${NF==k?'on':''}" data-nf="${k}">${v}</span>`).join('')}</div>${l.map(x=>`<div class="nt" data-id="${esc(x.id)}"><span class="chip" style="font-size:10px;padding:2px 8px">${T[x.ty]}</span><p style="margin-top:6px;font-size:14px">${esc(x.tx)}</p></div>`).join('')||'<p class="mut">Rien de nouveau.</p>'}<p class="mut" style="margin-top:10px">Balaye une notification pour l’effacer.</p></div>`;
+ o.querySelectorAll('[data-nf]').forEach(c=>c.onclick=()=>{NF=c.dataset.nf;notifUI()});
+ $('#nc').onclick=()=>{U.nd=[...(U.nd||[]),...l.map(x=>x.id)];savU();bellUp();notifUI()};
+ o.querySelectorAll('.nt').forEach(el=>{let x0=null,dx=0;el.onpointerdown=e=>{x0=e.clientX;dx=0;el.setPointerCapture(e.pointerId)};el.onpointermove=e=>{if(x0==null)return;dx=e.clientX-x0;el.style.transform=`translateX(${dx}px)`;el.style.opacity=1-Math.min(1,Math.abs(dx)/200)};
+  el.onpointerup=el.onpointercancel=()=>{if(x0==null)return;x0=null;if(Math.abs(dx)>90){U.nd=[...(U.nd||[]),el.dataset.id];savU();bellUp();el.style.display='none'}else{el.style.transform='';el.style.opacity=1}}})}
+(()=>{const b=document.createElement('button');b.className='bell';b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e9e9e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg><span class="bd" id="bd"></span>';$('#nav').insertAdjacentElement('afterend',b);b.onclick=notifUI})();
+
+const ADD={Samsung:'Galaxy S24|8|6.2|120;Galaxy S23 Ultra|12|6.8|120;Galaxy A55|8|6.6|120;Galaxy A35|6|6.6|120;Galaxy A25|6|6.5|120;Galaxy A15|4|6.5|90;Galaxy A05|4|6.7|60;Galaxy A13|4|6.6|60;Galaxy A12|4|6.5|60;Galaxy M14|4|6.6|90',
+Xiaomi:'Redmi Note 13 Pro|8|6.67|120;Redmi 13C|4|6.74|90;Redmi 12C|4|6.71|60;Redmi 10|4|6.5|90;Xiaomi 14|12|6.36|120;Xiaomi 13T|12|6.67|144',
+Infinix:'Hot 30|4|6.78|90;Hot 20|4|6.82|90;Smart 8|4|6.6|90',Tecno:'Spark 10|8|6.6|90;Spark Go 2024|4|6.56|90',Oppo:'A17|4|6.56|60;A38|4|6.56|90;Reno 10|8|6.7|120',Huawei:'P40|8|6.1|60;Nova 9|8|6.57|120',
+Google:'Pixel 9 Pro|16|6.3|120;Pixel 9|12|6.3|120;Pixel 8|8|6.2|120;Pixel 7a|8|6.1|90;Pixel 6a|6|6.1|60',OnePlus:'OnePlus 12|12|6.82|120;OnePlus 11|8|6.7|120;Nord CE 3|8|6.7|120',
+Realme:'Realme 12 Pro|8|6.7|120;Realme GT Neo 5|12|6.74|144;Realme C55|6|6.72|90;Realme C33|4|6.5|60',Honor:'Honor Magic6 Pro|12|6.8|120;Honor 90|8|6.7|120;Honor X8|6|6.7|90',
+Vivo:'Vivo X100|12|6.78|120;Vivo V29|8|6.78|120;Vivo Y36|8|6.64|90;Vivo Y17s|4|6.56|60',Motorola:'Edge 40|8|6.55|144;Moto G84|8|6.55|120;Moto G54|8|6.5|120;Moto G23|4|6.5|90',
+Nokia:'Nokia G42|6|6.56|90;Nokia C32|4|6.5|60',Itel:'Itel P40|4|6.6|90;Itel A60|4|6.6|60'};
+const OT='Autre modèle (je l’écris)';
+Object.keys(ADD).forEach(b=>BR[b]=(BR[b]?BR[b]+';':'')+ADD[b]);Object.keys(BR).forEach(b=>BR[b]=(BR[b]?BR[b]+';':'')+OT+'|4|6.5|60');
+const KN=u=>BR[u.brand].split(';').some(x=>x.split('|')[0]==u.model);
+const cust=(p,u={})=>`<div id="${p}c" class="hid"><label>Ton modèle (écris-le)<input id="${p}cm" maxlength="30" value="${esc(u.model&&!KN(u)?u.model:'')}" placeholder="Ex : Galaxy A25"></label><div class="grid3" style="margin-top:8px;text-align:left"><label style="margin:0">RAM (Go)<select id="${p}cr">${opt([2,3,4,6,8,12,16],u.ram||4)}</select></label><label style="margin:0">Écran (″)<input id="${p}ci" type="number" step="0.1" min="4" max="8" value="${u.inch||6.5}" style="padding:10px"></label><label style="margin:0">Hz<select id="${p}ch">${opt([60,90,120,144],u.hz||60)}</select></label></div><div class="mut" style="margin-top:6px">Ces infos sont dans les réglages ou sur la fiche technique de ton téléphone.</div></div>`;
+const tgl=p=>$('#'+p+'c').classList.toggle('hid',$(p=='l'?'#md':'#eM').value!==OT);
+function custRead(p){const sel=$(p=='l'?'#md':'#eM'),b=$(p=='l'?'#br':'#eB').value;if(sel.value!==OT)return{model:sel.value,d:dev(b,sel.value)};const m=$('#'+p+'cm').value.trim();if(m.length<2)return{err:'Écris le nom de ton modèle.'};if(bad(norm(m).replace(/[^a-z]/g,'')))return{err:'Modèle non accepté.'};return{model:m,d:{ram:+$('#'+p+'cr').value,inch:Math.min(8,Math.max(4,+$('#'+p+'ci').value||6.5)),hz:+$('#'+p+'ch').value}}}
+U?start():login();
+</script></body></html>
